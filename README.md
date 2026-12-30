@@ -17,3 +17,24 @@ To rename the product, change `CONFIG["PRODUCT"]`, then rebuild.
     git add -A && git commit -m "…" && git push
 
 GitHub Pages: Settings → Pages → Deploy from a branch → `main` / `/docs`. Custom domain: `branchoutlabs.com`.
+
+## Balloon game preview
+
+The homepage includes a six-round sample from the first Kannada Basics vowel
+lesson. Play starts on a click. The game keeps its state in the page and has
+no account, analytics, microphone access or backend calls.
+
+The default build supports visual matching without sound. For a private
+listening preview, run the following in a disposable copy of this repo.
+
+    python3 build.py --balloon-voice /path/to/voice-folder
+
+Supply the original 18 MP3s using the names in `src/balloon-voice.json`.
+The build checks every file against its recorded SHA-256 before replacing
+`docs/`. The listening build includes those recordings in
+`docs/static/balloon-voice/`. Keep the private media out of Git. Before
+publishing the spoken demo, confirm public use and delivery of the clips.
+
+The three sample sequences use the lesson's first six rounds for seeds
+3, 9 and 11. To review, check the spoken example, Skip, Hear again, Show me,
+three incorrect picks, pause and resume, the six coins and Play again.

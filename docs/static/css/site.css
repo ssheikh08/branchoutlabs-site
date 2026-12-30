@@ -125,20 +125,6 @@ button{font:inherit;color:inherit}
 figure{margin:0;display:flex;flex-direction:column;gap:12px}
 @media (max-width:600px){.panel{padding:22px;border-radius:24px}}
 
-/* Balloons */
-.balloons{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;min-height:190px;align-items:flex-end}
-.balloon-wrap{display:flex;flex-direction:column;align-items:center}
-.balloon{font-family:var(--kn);font-weight:700;width:92px;height:108px;border-radius:50% 50% 46% 46%;font-size:40px;cursor:pointer;color:var(--ink);border:3px solid var(--teal-dark);background:#fff;transition:transform .25s,background .25s}
-.balloon:nth-child(1){}
-.balloon.f1{background:var(--gold-soft)}.balloon.f2{background:var(--coral-soft)}
-.balloon:hover{transform:translateY(-4px)}
-.balloon.wrong{border-color:#C2522F;transform:rotate(-6deg)}
-.balloon.found{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateY(-14px) scale(1.08)}
-.balloon-string{width:2px;height:46px;background:#8C8576}
-.game-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
-.game-foot .count{font-size:15px;font-weight:800;color:var(--teal-dark)}
-@media (max-width:480px){.balloons{gap:10px;min-height:150px}.balloon{width:62px;height:74px;font-size:28px}.balloon-string{height:34px}}
-
 /* Lesson stepper */
 .stepper{display:flex;flex-wrap:wrap;gap:28px;align-items:stretch}
 .steps{flex:1 1 300px;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -280,3 +266,115 @@ ol.cards,ul.plain{list-style:none;margin:0;padding:0}
 .legal-footer{border-top:1px solid var(--line)}
 .legal-footer .narrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:28px;padding-bottom:40px;font-size:14px;color:var(--body)}
 .legal-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* Kannada Basics · balloon game */
+#game{scroll-margin-top:12px}
+#game .note{font-size:15px}
+.sky{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:#d8ecef;padding:0;border:none;container-type:size}
+.sky .scenery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.sky .cloud{position:absolute;width:min(18%,92px);left:6%;top:9%;z-index:-1}
+.balloon-preview{height:clamp(250px,24vw,328px);width:100%;cursor:pointer;display:block;transition:box-shadow .25s}
+.balloon-preview:hover{box-shadow:0 10px 32px #155e5520}
+#balloon-game{background:#f4efe2;color:var(--ink);border:0;padding:0;border-radius:32px;width:min(1060px,96vw);max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain}
+#balloon-game::backdrop{background:rgb(24 38 35/.62);backdrop-filter:blur(4px)}
+html:has(#balloon-game[open]){overflow:hidden}
+.game-layout{box-sizing:border-box;height:min(94vh,680px);height:min(94dvh,680px);padding:24px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px}
+.game-bar,.game-actions,.coins,.game-controls,.game-voice,.speech{display:flex;align-items:center;gap:12px}
+.game-bar{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}
+.game-actions{justify-self:end;gap:6px}
+.game-bar button,.game-controls button{border:0;border-radius:99px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;background:white;font-weight:800;line-height:1.1;touch-action:manipulation}
+.game-bar [data-close]{background:#e7e1d3;padding:0 18px;justify-self:start}
+.game-bar [data-close] span:first-child{font-size:26px;color:var(--teal);line-height:1}
+.game-bar [data-pause]{width:46px}
+.game-bar [data-skip]{color:var(--teal-dark);background:transparent}
+.coins{gap:clamp(5px,1vw,10px)}
+.coins i{width:clamp(14px,3.9vw,24px);aspect-ratio:1;border-radius:50%;background:#ded7c7}
+.coins i.earned{background:#e2a93b;animation:earn .55s}
+@keyframes earn{from{transform:scale(1.4)}to{transform:scale(1)}}
+.game-controls{justify-content:center;gap:14px;min-height:80px}
+.game-controls [data-hear]{background:var(--teal);color:white;padding:8px 26px 8px 8px;font-size:21px}
+.game-controls [data-hear] svg{padding:11px;border-radius:50%;width:64px;height:64px;background:#ffffff30}
+.game-controls [data-help]{color:var(--teal);font-size:19px;min-height:58px;padding:0 24px;border:2px solid #bbd9d5}
+.game-controls button:enabled:hover,.game-bar button:hover{filter:brightness(.96)}
+.game-controls button:disabled{cursor:default}
+.game-controls .model{display:grid;place-items:center;min-width:76px;height:76px;border-radius:20px;background:white;border:3px solid #e2a93b;font:700 46px/1 var(--kn)}
+.game-hint{animation:attention 1.2s ease-in-out infinite}
+@keyframes attention{50%{transform:scale(1.055)}}
+.game-voice{position:relative;gap:16px}
+.game-voice img{border-radius:50%;border:3px solid #a2c9ba;background:var(--teal-soft)}
+.speech{position:relative;min-height:78px;border-radius:22px;background:white;flex:1;padding:12px 18px 12px 26px;font:700 21px/1.32 var(--sans)}
+.speech::before{content:"";position:absolute;left:-9px;top:calc(50% - 9px);border:9px solid transparent;border-right:13px solid white;border-left:0}
+.wave{position:absolute;left:7px;display:flex;align-items:center;gap:2px;opacity:0}
+.wave i{background:var(--teal);width:2px;height:13px;border-radius:2px}
+.speaking .wave{opacity:1}
+.speaking .wave i{animation:voice-level .42s alternate infinite}
+.wave i:nth-child(2){animation-delay:-.24s;height:23px}
+.wave i:last-child{animation-delay:-.1s}
+@keyframes voice-level{to{transform:scaleY(.25)}}
+.game-paused{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:absolute;inset:0;background:#f4efe2f5;z-index:6}
+.playfield{width:100%;height:100%}
+.balloon{--size:min(128px,21cqw,61cqh);position:absolute;left:var(--x);top:min(var(--y),100% - 1.16 * var(--size) - 40px);width:var(--size);aspect-ratio:1/1.16;display:grid;place-items:center;border:0;padding:0;border-radius:50%;background:none;animation:drift 3.2s ease-in-out var(--offset) infinite;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;container-type:inline-size}
+.balloon-preview .balloon{--size:min(19cqw,112px)}
+.balloon:nth-of-type(1){--x:6.94%;--y:14%;--tone:#a7c795;--offset:-.8s}
+.balloon:nth-of-type(2){--x:29.76%;--y:36.3%;--tone:#f0a08c;--offset:-1.565s}
+.balloon:nth-of-type(3){--x:53.57%;--y:8.4%;--tone:#a9d0e3;--offset:-2.33s}
+.balloon:nth-of-type(4){--x:76.39%;--y:30.7%;--tone:#f3c25e;--offset:-3.095s}
+@keyframes drift{0%,100%{transform:translateY(-2.2cqh)}50%{transform:translateY(2.2cqh)}}
+.playfield .balloon[aria-disabled=false]{cursor:pointer}
+.playfield .balloon:is(:active,.held,.chosen),.paused .balloon{animation-play-state:paused}
+.balloon .body{inset:0;position:absolute;display:grid;place-items:center;background:var(--tone);border-radius:50% 50% 48% 48% / 56% 56% 44% 44%;box-shadow:inset -8cqw -10cqw #00000012,inset 5cqw 5cqw #ffffff33,0 9cqw 0 #1e3c460d,0 12cqw 12cqw #1e3c4607;pointer-events:none}
+.balloon .body::before{content:"";position:absolute;top:12%;left:17%;width:15%;height:21%;border-radius:50%;transform:rotate(25deg);background:#ffffff8c}
+.balloon .body::after{content:"";position:absolute;top:100%;width:16%;height:10%;background:var(--tone);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.balloon .string{position:absolute;width:8px;height:30px;left:calc(50% - 4px);top:109%;overflow:visible}
+.balloon b{display:block;font:700 51cqw/1 var(--kn);color:#2b2a26;transform:translateY(.09em)}
+.balloon.miss .body{animation:try-sound 1.2s both}
+@keyframes try-sound{10%{transform:translateX(7px) scale(.91,1.04)}25%{transform:translateX(-6px) scale(.83,1.08)}42%{transform:translateX(5px) scale(.76,1.12)}58%{transform:translateX(-4px) scale(.77,1.11)}75%{transform:translateX(2px) scale(.84,1.08)}92%{transform:translateX(-1px) scale(.94,1.03)}}
+.balloon.hit .body{animation:inflate .215s both}
+@keyframes inflate{99%{transform:scale(1.12)}100%{transform:scale(1.12);opacity:0}}
+.balloon.away{animation:fly-away 1.1s ease-in both;pointer-events:none}
+@keyframes fly-away{to{transform:translateY(-120cqh);opacity:0}}
+.balloon .piece{position:absolute;left:50%;top:50%;width:12%;aspect-ratio:1;background:var(--tone);clip-path:polygon(0 0,100% 30%,45% 100%);pointer-events:none;animation:burst .98s .215s both}
+@keyframes burst{0%{transform:rotate(var(--angle)) translateX(48cqw)}100%{transform:translateY(26cqw) rotate(var(--angle)) translateX(103cqw) rotate(100deg);opacity:0}}
+.sky .guide-hand{position:absolute;width:54px;pointer-events:none;left:82%;top:88%;transform:translate(-30%,-62%);z-index:2}
+.game-layout.paused *{animation-play-state:paused!important}
+@container (max-width:599px) and (min-height:261px){
+  .playfield .balloon{--size:min(112px,31cqw,31cqh)}
+  .playfield .balloon:nth-of-type(1){--x:7.82%;--y:10.34%}
+  .playfield .balloon:nth-of-type(2){--x:57.54%;--y:5.17%}
+  .playfield .balloon:nth-of-type(3){--x:26.82%;--y:49.14%}
+  .playfield .balloon:nth-of-type(4){--x:59.78%;--y:56.9%}
+}
+@media(max-width:760px),(max-height:540px){
+  #balloon-game{width:100%;height:100%;height:100dvh;border-radius:0}
+  .game-layout{height:100%;gap:10px;padding:14px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .game-bar [data-close]{width:44px;padding:0}
+  .game-bar [data-close] span+span{display:none}
+  .game-controls{min-height:60px;gap:8px}
+  .game-controls [data-hear]{padding:6px 15px 6px 6px;font-size:17px;gap:6px}
+  .game-controls [data-hear] svg{width:48px;height:48px;padding:9px}
+  .game-controls [data-help]{min-height:48px;padding:0 14px;font-size:16px;gap:5px}
+  .game-controls .model{min-width:60px;height:60px;font-size:39px;border-radius:16px}
+  .game-voice{gap:10px}
+  .game-voice img{width:56px;height:56px}
+  .speech{font-size:16px;min-height:66px;line-height:1.35;padding:10px 10px 10px 22px;border-radius:18px}
+  .game-voice [data-again]{position:absolute;bottom:calc(100% + 22px);left:50%;transform:translateX(-50%);min-width:160px;z-index:2}
+}
+@media(max-height:540px){
+  .game-layout{gap:5px;padding:6px 12px}
+  .game-controls,.game-bar{min-height:42px}
+  .game-controls [data-hear] svg{width:35px;height:35px;padding:6px}
+  .game-controls .model{min-width:48px;height:48px;font-size:30px}
+  .game-voice img{width:44px;height:44px}
+  .speech{min-height:46px;padding-block:6px}
+}
+@media(max-width:360px){
+  .game-controls [data-hear],.game-controls [data-help]{font-size:15px;padding-right:10px}
+  .game-actions{gap:0}
+  .game-bar [data-skip]{font-size:14px;padding:0 5px}
+  .game-bar [data-pause]{width:40px;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  .balloon,.balloon *,.game-layout *{animation:none!important}
+  .balloon.hit,.balloon.away{visibility:hidden}
+  .balloon.miss{outline:3px solid var(--coral-ink)}
+}

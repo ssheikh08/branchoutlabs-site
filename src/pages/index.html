@@ -3,19 +3,20 @@ title: {{PRODUCT}}: Learn Kannada · {{COMPANY}}
 description: Practise Kannada through games, handwriting and school lessons. Explore Kannada Basics at any grade and check available textbook chapters for Grades 3–6.
 layout: main
 path: /
-scripts: home.js
+scripts: home.js, balloons.js
 -->
 <section class="hero">
 <div class="wrap">
 <div class="row">
 <div class="stack" style="gap:24px">
-<p class="eyebrow">Kannada practice for Grades 3–6</p>
+<p class="eyebrow">School practice for Grades 3–6</p>
 <h1 class="h1">An <em>elder sister</em> for Kannada homework.</h1>
 <p class="lead">When Kannada isn’t spoken at home, homework can feel lonely. {{PRODUCT}} explains each step in Kannada and English, so your child can make mistakes, try again and learn at their own pace.</p>
 <div class="hero-cta">
 <a class="btn btn-primary" href="/contact/">Check chapter availability</a>
-<span style="font-size:15px;color:var(--body)">Chapters vary by grade and book.</span>
+<a class="btn btn-ghost" href="#game">Try the balloon game</a>
 </div>
+<p class="note">Chapters vary by grade and book. Kannada Basics is for every grade.</p>
 </div>
 <div>
 <div class="hero-art">
@@ -28,29 +29,7 @@ scripts: home.js
 <div class="scroll-cue">Scroll to try what your child does ↓</div>
 </section>
 
-<section class="section" aria-labelledby="s1">
-<div class="wrap row">
-<div class="stack">
-<p class="eyebrow">Learning through play</p>
-<h2 class="h2" id="s1">Go on, <em>pop</em> a balloon.</h2>
-<p class="copy">In Kannada Basics, children learn to spot the difference between letters that look alike. They can start at any grade. Try it together.</p>
-</div>
-<figure>
-<div class="panel teal" id="game">
-<div class="say">
-<img src="/static/img/akka-explaining.webp" alt="{{PRODUCT}}" width="64" height="64">
-<div class="bubble" role="status" aria-live="polite"><span class="kn" data-g="kn">ಅ ಹುಡುಕು!</span><span class="en" data-g="en">Find ಅ.</span></div>
-</div>
-<div class="balloons" data-g="balloons"></div>
-<div class="game-foot">
-<span class="count" data-g="count">0 of 3 found</span>
-<button class="btn btn-primary btn-sm" type="button" data-g="next" hidden>Next letter</button>
-</div>
-</div>
-<figcaption class="caption">In the app, children listen to {{PRODUCT}} and tap the matching letter.</figcaption>
-</figure>
-</div>
-</section>
+{{BALLOONS}}
 
 <section class="section" aria-labelledby="s2">
 <div class="wrap stack" style="gap:36px">

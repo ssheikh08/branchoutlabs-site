@@ -12,56 +12,6 @@
     return n;
   }
 
-  /* 01 · Balloon game */
-  (function () {
-    var root = document.getElementById("game");
-    if (!root) return;
-    var rounds = [
-      { target: "ಅ", opts: ["ಆ", "ಅ", "ಇ", "ಈ"] },
-      { target: "ಈ", opts: ["ಇ", "ಉ", "ಈ", "ಅ"] },
-      { target: "ಉ", opts: ["ಊ", "ಇ", "ಒ", "ಉ"] }
-    ];
-    var fills = ["", "f1", "f2", ""];
-    var s = { round: 0, won: false, wrong: null };
-    var kn = $(root, '[data-g="kn"]'), en = $(root, '[data-g="en"]');
-    var box = $(root, '[data-g="balloons"]'), count = $(root, '[data-g="count"]'), next = $(root, '[data-g="next"]');
-
-    function render() {
-      var done = s.round >= rounds.length;
-      var r = rounds[Math.min(s.round, rounds.length - 1)];
-      if (done) { kn.textContent = "ಶಭಾಷ್!"; en.textContent = "You found all three. Your child does this too."; }
-      else if (s.won) { kn.textContent = "ಶಭಾಷ್!"; en.textContent = "Yes, that’s " + r.target + "!"; }
-      else if (s.wrong) { kn.textContent = "ಇನ್ನೊಮ್ಮೆ ನೋಡು."; en.textContent = "That’s " + s.wrong + ". Look again."; }
-      else { kn.textContent = r.target + " ಹುಡುಕು!"; en.textContent = "Find " + r.target + "."; }
-      box.textContent = "";
-      r.opts.forEach(function (l, i) {
-        var w = el("div", { "class": "balloon-wrap" });
-        var cls = "balloon " + fills[i];
-        if ((s.won || done) && l === r.target) cls += " found";
-        else if (!done && l === s.wrong) cls += " wrong";
-        var b = el("button", { "class": cls, type: "button", "aria-label": "Balloon " + l }, l);
-        b.addEventListener("click", function () {
-          if (done || s.won) return;
-          if (l === r.target) { s.won = true; s.wrong = null; } else { s.wrong = l; }
-          render();
-        });
-        w.appendChild(b);
-        w.appendChild(el("span", { "class": "balloon-string", "aria-hidden": "true" }));
-        box.appendChild(w);
-      });
-      var found = done ? 3 : s.round + (s.won ? 1 : 0);
-      count.textContent = found + " of 3 found";
-      next.hidden = !(s.won || done);
-      next.textContent = done ? "Play again" : (s.round === rounds.length - 1 ? "Finish" : "Next letter");
-    }
-    next.addEventListener("click", function () {
-      if (s.round >= rounds.length) s = { round: 0, won: false, wrong: null };
-      else s = { round: s.round + 1, won: false, wrong: null };
-      render();
-    });
-    render();
-  })();
-
   /* 02 · Lesson stepper */
   (function () {
     var root = document.getElementById("lesson");

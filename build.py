@@ -6,8 +6,10 @@ To rename the product, change CONFIG["PRODUCT"] and rebuild.
 
 Usage: python3 build.py
 """
+import argparse
 import datetime
 import hashlib
+import json
 import re
 import shutil
 from pathlib import Path
@@ -53,9 +55,24 @@ def fill(text, values):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--balloon-voice", type=Path, help="Folder with the original balloon game MP3s")
+    voice = parser.parse_args().balloon_voice
+    clips = {}
+    if voice:
+        for name, digest in json.loads((SRC / "balloon-voice.json").read_text()).items():
+            clip = (voice / name).read_bytes()
+            if hashlib.sha256(clip).hexdigest() != digest:
+                raise ValueError(f"Unexpected recording for {name}")
+            clips[name] = clip
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "static", OUT / "static")
+    if clips:
+        folder = OUT / "static/balloon-voice"
+        folder.mkdir()
+        for name, clip in clips.items():
+            (folder / name).write_bytes(clip)
     css = (SRC / "static/css/site.css").read_bytes()
     version = hashlib.sha1(css).hexdigest()[:8]
     partials = {p.stem: p.read_text() for p in (SRC / "partials").glob("*.html")}
@@ -71,6 +88,9 @@ def main():
             "PATH": path,
             "VERSION": version,
         })
+        if path == "/":
+            values["BALLOON_MODE"] = "sound" if clips else "visual"
+            values["BALLOONS"] = fill(partials["balloons"], values)
         for k in NAV_KEYS:
             values["CUR_" + k] = ' aria-current="page"' if meta.get("nav") == k else ""
         scripts = [s.strip() for s in meta.get("scripts", "").split(",") if s.strip()]

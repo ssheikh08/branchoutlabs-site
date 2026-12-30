@@ -1,0 +1,48 @@
+<section class="section" aria-labelledby="s1" id="game" data-mode="{{BALLOON_MODE}}">
+<div class="wrap row">
+<div class="stack">
+<p class="eyebrow">Try {{PRODUCT}} · Kannada Basics</p>
+<h2 class="h2" id="s1">Go on, <em>pop</em> a balloon.</h2>
+<p class="copy" data-intro>Find the matching Kannada vowel. Try all six rounds and see if you can tell the short and long vowels apart.</p>
+<div><button type="button" class="btn btn-primary" data-play aria-haspopup="dialog">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2Q4 0 6 1L18 9Q19 10 18 11L6 19Q4 20 4 18Z"/></svg>
+<span>Play balloon game</span></button></div>
+<p class="note">Six sounds · No sign-in needed</p>
+</div>
+<button type="button" class="sky balloon-preview" aria-label="Play the balloon game" aria-haspopup="dialog" data-play></button>
+</div>
+<dialog id="balloon-game" aria-label="Akka’s balloon game">
+<div class="game-layout">
+<div class="game-bar">
+<button type="button" data-close aria-label="Close game"><span aria-hidden="true">×</span><span>Close</span></button>
+<div class="coins" role="img" aria-label="0 of 6 gold coins"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="game-actions">
+<button type="button" data-skip hidden>Skip</button>
+<button type="button" data-pause aria-label="Pause game" autofocus>
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path stroke="currentColor" stroke-width="4" stroke-linecap="round" d="M6 5v10m8-10v10"/></svg>
+</button>
+</div>
+</div>
+<div class="game-controls">
+<button type="button" data-hear>
+<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M4 14h5l8-8v24l-8-8H4Z"/><path d="M22 12q5 6 0 12m5-16q8 10 0 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<span>Hear again</span></button>
+<button type="button" data-help>
+<svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 13Q13 -2 24 13Q13 28 2 13Z"/><circle cx="13" cy="13" r="3.5"/></svg>
+Show me</button>
+<span class="model" lang="kn" hidden></span>
+</div>
+<div class="sky playfield" role="group" aria-label="Floating balloons"></div>
+<div class="game-voice">
+<img src="/static/img/akka-circle.webp" width="78" height="78" alt="{{PRODUCT}}">
+<div class="speech"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span role="status" aria-live="polite" data-caption></span></div>
+<button type="button" class="btn btn-primary" data-again hidden>Play again</button>
+</div>
+</div>
+<div class="game-paused" hidden>
+<p class="h3">Game paused</p>
+<button type="button" class="btn btn-primary" data-resume>Resume</button>
+<button type="button" class="btn btn-ghost" data-exit>Close game</button>
+</div>
+</dialog>
+</section>
