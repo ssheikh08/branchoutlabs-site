@@ -6,8 +6,10 @@ To rename the product, change CONFIG["PRODUCT"] and rebuild.
 
 Usage: python3 build.py
 """
+import argparse
 import datetime
 import hashlib
+import json
 import re
 import shutil
 from pathlib import Path
@@ -17,6 +19,8 @@ CONFIG = {
     "COMPANY": "Branch Out Labs",
     "COMPANY_LEGAL": "Branch Out Digital Labs LLP",
     "DOMAIN": "branchoutlabs.com",
+    "PARENT_PORTAL": "https://parents.akka.branchoutlabs.com/portal/sign-in",
+    "TEACHER_PORTAL": "https://teachers.akka.branchoutlabs.com/portal/sign-in",
     "EMAIL": "hello@branchoutlabs.com",
     "WA_NUMBER": "917892536292",          # WhatsApp, international format, digits only
     "WA_DISPLAY": "+91 78925 36292",
@@ -26,7 +30,7 @@ CONFIG = {
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 OUT = ROOT / "docs"
-NAV_KEYS = ["parents", "schools", "contact"]
+NAV_KEYS = ["home", "parents", "schools", "pricing", "contact"]
 
 
 def front_matter(text):
@@ -50,12 +54,44 @@ def fill(text, values):
     return re.sub(r"\{\{([A-Za-z_]+)\}\}", sub, text)
 
 
+def read_pack(directory, manifest):
+    files = {}
+    if directory:
+        for name, digest in json.loads((SRC / manifest).read_text()).items():
+            data = (directory / name).read_bytes()
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError(f"Unexpected media for {name}")
+            files[name] = data
+    return files
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--balloon-voice", type=Path, help="Folder with the original balloon game MP3s")
+    parser.add_argument("--lesson-media", type=Path, help="Folder with vowel lesson pictures and speech")
+    parser.add_argument("--visual-only", action="store_true", help="Test the lesson without its pictures or audio")
+    options = parser.parse_args()
+    if options.visual_only:
+        if options.balloon_voice or options.lesson_media:
+            parser.error("Choose either --visual-only or explicit media folders.")
+    else:
+        options.balloon_voice = options.balloon_voice or SRC / "media/balloon-voice"
+        options.lesson_media = options.lesson_media or SRC / "media/lesson-media"
+    clips = read_pack(options.balloon_voice, "balloon-voice.json")
+    lesson = read_pack(options.lesson_media, "lesson-media.json")
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SRC / "static", OUT / "static")
+    for pack, files in [("balloon-voice", clips), ("lesson-media", lesson)]:
+        if files:
+            folder = OUT / "static" / pack
+            folder.mkdir()
+            for name, data in files.items():
+                (folder / name).write_bytes(data)
     css = (SRC / "static/css/site.css").read_bytes()
     version = hashlib.sha1(css).hexdigest()[:8]
+    script_versions = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+                       for p in (SRC / "static/js").glob("*.js")}
     partials = {p.stem: p.read_text() for p in (SRC / "partials").glob("*.html")}
 
     for page in sorted((SRC / "pages").glob("*.html")):
@@ -69,11 +105,18 @@ def main():
             "PATH": path,
             "VERSION": version,
         })
+        if path == "/":
+            values["BALLOON_MODE"] = "sound" if clips else "visual"
+            values["LESSON_MODE"] = "sound" if lesson else "visual"
+            for part in ("balloons", "lessons", "handwriting"):
+                values[part.upper()] = fill(partials[part], values)
         for k in NAV_KEYS:
             values["CUR_" + k] = ' aria-current="page"' if meta.get("nav") == k else ""
         scripts = [s.strip() for s in meta.get("scripts", "").split(",") if s.strip()]
+        if layout == "main":
+            scripts.insert(0, "navigation.js")
         values["SCRIPTS"] = "\n".join(
-            f'<script src="/static/js/{s}?v={version}" defer></script>' for s in scripts)
+            f'<script src="/static/js/{s}?v={script_versions[s]}" defer></script>' for s in scripts)
         head = partials["head"]
         top = partials["header" if layout == "main" else "legal_header"]
         bottom = partials["footer" if layout == "main" else "legal_footer"]
