@@ -37,6 +37,10 @@
     if (!val("name")) { err.hidden = false; form.elements.name.focus(); return; }
     err.hidden = true;
     var text = compose();
+    if (form.hasAttribute("data-preview")) {
+      form.dispatchEvent(new CustomEvent("preview-draft", {bubbles: true, detail: text}));
+      return;
+    }
     if (kind === "wa") {
       window.location.href = "https://wa.me/" + form.getAttribute("data-wa") + "?text=" + encodeURIComponent(text);
     } else {
@@ -46,5 +50,9 @@
   }
   form.querySelector('[data-send="wa"]').addEventListener("click", function () { send("wa"); });
   form.querySelector('[data-send="email"]').addEventListener("click", function () { send("email"); });
-  setRole("parent");
+  var initialRole = "";
+  try {
+    initialRole = new URLSearchParams(window.location.search).get("role") || "";
+  } catch (e) {}
+  setRole(Object.prototype.hasOwnProperty.call(labels, initialRole) ? initialRole : "parent");
 })();

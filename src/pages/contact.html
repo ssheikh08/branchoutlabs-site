@@ -7,13 +7,15 @@ path: /contact/
 scripts: contact.js
 -->
 <section style="padding:56px 0 96px">
-<div class="wrap" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
-<div class="stack" style="flex:999 1 560px;min-width:0;gap:28px">
-<div class="stack" style="gap:12px">
-<h1 class="h1" style="font-size:clamp(40px,5vw,60px)">Get in <em>touch</em></h1>
-<p class="lead">Looking for a lesson? Share the textbook title, grade and chapter you need. We’ll check what’s available. You can also ask about setting up a class.</p>
+<div class="wrap stack" style="gap:32px">
+<div class="stack" style="gap:12px;max-width:720px">
+<p class="eyebrow">Get in touch</p>
+<h1 class="h1" style="font-size:clamp(40px,5vw,60px)">Ask about a chapter or <em>start a pilot</em>.</h1>
+<p class="lead">Share your child’s grade and Kannada textbook — we’ll check which chapters are ready and reply directly. Schools and tutors can also ask about running a class pilot.</p>
 </div>
 
+<div style="display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start">
+<div class="stack" style="flex:999 1 580px;min-width:0">
 <form class="form" id="contact-form" data-wa="{{WA_NUMBER}}" data-email="{{EMAIL}}" data-product="{{PRODUCT}}" novalidate>
 <fieldset>
 <legend>I am a</legend>
@@ -29,8 +31,8 @@ scripts: contact.js
 <label class="field">Phone (optional)<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
 </div>
 
-<div class="fields role-group" data-group="parent">
-<label class="field">Your child's grade
+<div class="fields role-group" data-group="parent" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))">
+<label class="field">Your child’s grade
 <select name="grade"><option value="">Choose a grade</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Other</option></select></label>
 <label class="field">School name (optional)<input name="school" type="text"></label>
 <label class="field">Area in Bengaluru (optional)<input name="area" type="text"></label>
@@ -44,14 +46,14 @@ scripts: contact.js
 <label class="field">Children who might benefit<input name="children" type="text" inputmode="numeric" placeholder="Roughly how many"></label>
 </div>
 
-<div class="fields role-group" data-group="centre" hidden>
+<div class="fields role-group" data-group="centre" hidden style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))">
 <label class="field">Centre name (optional)<input name="centre" type="text"></label>
 <label class="field">Area in Bengaluru (optional)<input name="centreArea" type="text"></label>
 <label class="field">Students learning Kannada<input name="students" type="text" inputmode="numeric" placeholder="Roughly how many"></label>
 </div>
 
 <label class="field">Kannada textbook title (optional)<input name="book" type="text" placeholder="Book title and part, if known"></label>
-<label class="field">Chapter request or question (optional)<textarea name="message" rows="3" placeholder="Which grade and chapter are you looking for?"></textarea></label>
+<label class="field">Chapter request or question (optional)<textarea name="message" rows="3" placeholder="Chapter name, pilot enquiry, or any question you have"></textarea></label>
 
 <p class="note">Please leave out children’s names and photos. You can review your message in WhatsApp or your email app before sending it. See our <a href="/privacy/">privacy policy</a>.</p>
 <p class="note" role="alert" id="form-error" hidden style="color:var(--bad);font-weight:700">Please add your name.</p>
@@ -77,6 +79,11 @@ Open email app</button>
 <h2>Email</h2>
 <a href="mailto:{{EMAIL}}" style="font-size:17px;font-weight:700">{{EMAIL}}</a>
 </div>
+<div class="box">
+<h2>Direct replies from our team</h2>
+<p class="note" style="color:var(--body)">We’re based in Bengaluru and reply directly on WhatsApp or email — no bots or automated tickets.</p>
+</div>
 </aside>
+</div>
 </div>
 </section>

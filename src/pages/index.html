@@ -1,27 +1,33 @@
 <!--
 title: {{PRODUCT}}: Learn Kannada · {{COMPANY}}
-description: Practise Kannada through games, handwriting and school lessons. Explore Kannada Basics at any grade and check available textbook chapters for Grades 3–6.
+description: Practise Kannada through games, handwriting and school lessons. Explore Kannada Basics at any grade and check which chapters are available for your child’s grade and book.
 layout: main
+nav: home
 path: /
-scripts: home.js, balloons.js
+scripts: home.js, balloons.js, lessons.js
 -->
 <section class="hero">
 <div class="wrap">
 <div class="row">
 <div class="stack" style="gap:24px">
-<p class="eyebrow">School practice for Grades 3–6</p>
+<p class="eyebrow">For families with children in Grades 3–6</p>
 <h1 class="h1">An <em>elder sister</em> for Kannada homework.</h1>
-<p class="lead">When Kannada isn’t spoken at home, homework can feel lonely. {{PRODUCT}} explains each step in Kannada and English, so your child can make mistakes, try again and learn at their own pace.</p>
+<p class="lead">{{PRODUCT}} explains each step in Kannada and English. Your child can practise letters, handwriting and textbook exercises on their own, even if you don’t read Kannada.</p>
 <div class="hero-cta">
-<a class="btn btn-primary" href="/contact/">Check chapter availability</a>
-<a class="btn btn-ghost" href="#game">Try the balloon game</a>
+<a class="btn btn-primary" href="#lesson">Try a Kannada lesson</a>
+<a class="btn btn-ghost" href="/contact/">Check chapter availability</a>
 </div>
 <p class="note">Chapters vary by grade and book. Kannada Basics is for every grade.</p>
 </div>
 <div>
-<div class="hero-art">
-<img src="/static/img/akka-chalkboard.webp" width="900" height="900" alt="{{PRODUCT}}, an illustrated elder sister in glasses and a teal kurta, pointing at a chalkboard">
-<div class="board" aria-hidden="true"><span class="a">ಅ ಆ ಇ</span><span class="b">ಕ ಖ ಗ</span></div>
+<div class="tablet-stage">
+<div class="tablet-frame">
+<img src="/static/img/akka-home-tablet.webp" width="1056" height="660" alt="The {{PRODUCT}} app home screen on a tablet, showing the Practice house, Letters house and weekly progress">
+</div>
+<div class="hero-bubble">
+<img src="/static/img/akka-smile.webp" width="50" height="50" alt="{{PRODUCT}}">
+<div><b lang="kn">ಬಾ! ಅಭ್ಯಾಸ ಮಾಡೋಣ.</b><span>Come, let’s practise together.</span></div>
+</div>
 </div>
 </div>
 </div>
@@ -29,57 +35,129 @@ scripts: home.js, balloons.js
 <div class="scroll-cue">Scroll to try what your child does ↓</div>
 </section>
 
-{{BALLOONS}}
-
-<section class="section" aria-labelledby="s2">
+<section class="section" id="lesson" aria-labelledby="s2" data-media="{{LESSON_MODE}}">
 <div class="wrap stack" style="gap:36px">
 <div class="stack" style="max-width:760px">
 <p class="eyebrow">She guides, step by step</p>
 <h2 class="h2" id="s2">She explains <em>before</em> she asks.</h2>
-<p class="copy">See how {{PRODUCT}} introduces a letter before your child tries it.</p>
+<p class="copy">Choose a step to see how {{PRODUCT}} teaches a letter, then try the game or the writing pad.</p>
 </div>
-<div class="stepper" id="lesson">
-<ol class="steps" data-l="steps"></ol>
+<div class="stepper" id="lesson-steps">
+<ol class="steps" aria-label="Five lesson steps">
+<li><button class="step-btn" type="button" aria-pressed="true" data-step="0"><span class="n">1</span><span>Meet the letter</span></button></li>
+<li><button class="step-btn" type="button" aria-pressed="false" data-step="1"><span class="n">2</span><span>Play with it</span></button></li>
+<li><button class="step-btn" type="button" aria-pressed="false" data-step="2"><span class="n">3</span><span>Write it on screen</span></button></li>
+<li><button class="step-btn" type="button" aria-pressed="false" data-step="3"><span class="n">4</span><span>Copy into the notebook</span></button></li>
+<li><button class="step-btn" type="button" aria-pressed="false" data-step="4"><span class="n">5</span><span>Remember it later</span></button></li>
+</ol>
 <div class="step-view">
+<div class="step-panel" data-step-panel="0">
+{{LESSONS}}
+</div>
+<div class="step-panel" data-step-panel="1" hidden>
+{{BALLOONS}}
+</div>
+<div class="step-panel" data-step-panel="2" hidden>
+{{HANDWRITING}}
+</div>
+<div class="step-panel" data-step-panel="3" hidden>
 <div class="say">
 <img src="/static/img/akka-smile.webp" alt="{{PRODUCT}}" width="64" height="64" style="border-color:var(--cream)">
-<div class="bubble cream" aria-live="polite"><span class="kn" data-l="kn"></span><span class="en" data-l="en"></span></div>
+<div class="bubble cream"><span class="kn" lang="kn">ಪುಸ್ತಕದಲ್ಲಿ ಬರೆ.</span><span class="en">Now copy it into your notebook.</span></div>
 </div>
-<div class="step-big" aria-hidden="true"><span class="big" data-l="big"></span><span class="side" data-l="side"></span></div>
-<p class="copy" data-l="body"></p>
+<div class="notebook step-notebook" aria-label="Sample notebook lines">
+<span class="lbl">NOTEBOOK PAGE</span>
+<div class="ln" lang="kn">ಅ &nbsp; ಅ &nbsp; ಅ &nbsp; ಅ &nbsp; ಅ</div>
+<div class="ln" lang="kn">ಆ &nbsp; ಆ &nbsp; ಆ &nbsp; ಆ &nbsp; ಆ</div>
+<div class="ln" lang="kn">ಇ &nbsp; ಇ &nbsp; ಇ &nbsp; ಇ &nbsp; ಇ</div>
+<div class="ln" lang="kn">ಈ &nbsp; ಈ &nbsp; ಈ &nbsp; ಈ &nbsp; ಈ</div>
 </div>
+<p class="copy">Writing on paper too, so it sticks. A photo of the page goes to you at the end.</p>
+<p class="note">Done on paper in the app with your child’s own notebook and pencil.</p>
 </div>
-</div>
-</section>
-
-<section class="section" aria-labelledby="s3">
-<div class="wrap row rev">
-<figure>
-<div class="panel gold" id="spell">
+<div class="step-panel" data-step-panel="4" hidden>
 <div class="say">
-<img src="/static/img/akka-gentle.webp" alt="{{PRODUCT}}" width="64" height="64">
-<div class="bubble" role="status" aria-live="polite"><span class="kn" data-s="kn"></span><span class="en" data-s="en"></span></div>
+<img src="/static/img/akka-gentle.webp" alt="{{PRODUCT}}" width="64" height="64" style="border-color:var(--cream)">
+<div class="bubble cream"><span class="kn" lang="kn">ನೆನಪಿದೆಯಾ?</span><span class="en">Do you remember this one?</span></div>
 </div>
-<div class="center-col">
-<span class="hint">A child’s first try at writing “house”</span>
-<div class="letters"><span class="tile flag" data-s="first">ಯ</span><span class="tile">ನೆ</span></div>
-</div>
-<div class="center-col" data-s="choosing">
-<span class="hint">Which letter should it be?</span>
-<div class="choices" data-s="choices"></div>
-</div>
-<div class="center-col" data-s="fixed" hidden>
-<button class="btn btn-ghost btn-sm" type="button" data-s="reset" style="border-color:var(--ink);color:var(--ink)">Try again</button>
+<button type="button" data-recall class="pad-sample recall-sample" aria-label="Try writing from memory" aria-haspopup="dialog">
+<span class="sample-prompt">Write <b class="mystery">?</b> from memory</span>
+<span class="paper-preview ruled"><span>?</span></span>
+</button>
+<p class="copy">The letter comes back a little later, after other practice, to check it has really stuck.</p>
+<div class="step-cta">
+<button class="btn btn-primary" type="button" data-recall aria-haspopup="dialog">Try writing from memory</button>
+<p class="note" data-recall-copy>Try writing without looking. Your strokes stay on this page.</p>
 </div>
 </div>
-<figcaption class="caption">In the app, your child can write that letter again by hand.</figcaption>
-</figure>
-<div class="stack">
-<p class="eyebrow">Spelling</p>
-<h2 class="h2" id="s3">Try <em>one letter</em> again.</h2>
-<p class="copy">When your child mixes up two letters, {{PRODUCT}} can show them where to try again. They practise writing words and sentences on screen and in their notebook.</p>
 </div>
 </div>
+<dialog class="basics-dialog" id="meet-lesson" aria-label="Meet four Kannada vowels">
+<div class="meet-layout">
+<div class="game-bar">
+<button type="button" data-close aria-label="Close lesson"><span aria-hidden="true">×</span><span>Close</span></button>
+<div class="coins" aria-label="0 of 4 letters" role="img"><i></i><i></i><i></i><i></i></div>
+<button type="button" data-voice aria-label="Voice" aria-pressed="true"></button>
+</div>
+<div class="meet-stage">
+<div class="meet-chain">
+<button type="button" class="meet-card letter-card" data-sound aria-label="Hear sound"><span class="length-tag"></span><span class="meet-glyph" lang="kn"></span><span class="lesson-play"></span></button>
+<span class="meet-arrow">as in</span>
+<div class="word-group">
+<button type="button" class="meet-card picture-card" data-example aria-label="Hear word"><span class="fallback-word" lang="kn"></span><span class="lesson-play"></span></button>
+<span class="meet-word" lang="kn"></span><span class="meaning"></span>
+</div>
+</div>
+</div>
+<div class="meet-tiles" role="group" aria-label="Choose a letter"></div>
+<div class="lesson-guide">
+<img src="/static/img/akka-explaining.webp" width="76" height="76" alt="{{PRODUCT}}">
+<div class="speech"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span role="status" data-caption></span></div>
+</div>
+</div>
+</dialog>
+<dialog class="basics-dialog" id="write-lesson" aria-label="Kannada writing practice">
+<div class="write-layout">
+<div class="write-header">
+<div class="write-brand"><b>{{PRODUCT}}</b><div><strong lang="kn">ಕನ್ನಡ ಅಕ್ಷರಗಳು</strong><small>Basics · Vowels · <span data-mode-name></span></small></div></div>
+<div class="write-progress" role="img" aria-label="Letter 1 of 4"><i></i><i></i><i></i><i></i></div>
+<button type="button" data-voice aria-pressed="true">Voice on</button>
+<button type="button" data-close aria-label="Close writing practice">Close</button>
+</div>
+<div class="write-direction"><strong lang="kn"></strong><button type="button" class="lesson-play" aria-label="Hear the instruction" data-instruction></button></div>
+<div class="write-prompt">
+<div class="sample-prompt"><span data-verb>Write</span> <b data-model></b><span data-prompt></span></div>
+<div class="write-helpers">
+<button type="button" data-hear-letter>Hear again</button>
+<button type="button" data-show>Show me</button>
+</div>
+</div>
+<div class="pad-space">
+<div class="pen-tools" role="group" aria-label="Writing tools">
+<button type="button" aria-pressed="true" data-pen><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20L5 14L16 3L21 8L10 19ZM13 6L18 11"/></svg>Write</button>
+<button type="button" aria-pressed="false" data-erase><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 20L2 14L14 2L22 10L12 20ZM7 9L15 17M9 20H22"/></svg>Erase</button>
+<button type="button" data-undo disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4L3 10L9 16M3 10H14Q21 10 21 19"/></svg>Undo</button>
+</div>
+<div class="letter-paper">
+<span>Your letter</span>
+<div class="ruled"><canvas data-pad aria-label="Write your Kannada letter here" role="img">Draw with a finger, stylus or mouse.</canvas></div>
+</div>
+</div>
+<div class="compare-space" hidden>
+<div><span>Your writing</span><canvas data-result aria-label="Your handwritten letter"></canvas></div>
+<div><span>{{PRODUCT}}’s letter</span><b lang="kn"></b></div>
+</div>
+<div class="lesson-guide">
+<img src="/static/img/akka-circle.webp" width="64" height="64" alt="{{PRODUCT}}">
+<div class="speech"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span role="status" data-caption></span></div>
+<div class="write-actions">
+<button type="button" data-retry class="btn btn-ghost" hidden>Write again</button>
+<button type="button" data-compare class="btn btn-primary" disabled>Compare <span aria-hidden="true">→</span></button>
+<button type="button" data-next class="btn btn-primary" hidden>Next letter</button>
+</div>
+</div>
+</div>
+</dialog>
 </section>
 
 <section class="section" aria-labelledby="s4">
@@ -87,17 +165,31 @@ scripts: home.js, balloons.js
 <div class="stack">
 <p class="eyebrow">Ready for tests</p>
 <h2 class="h2" id="s4">Test day feels <em>familiar</em>.</h2>
-<p class="copy">A short test each week on what they practised, with written answers like school. {{PRODUCT}} holds the marks until the end, the way a real test works.</p>
+<p class="copy">Short written tests you or a teacher can set on what they practised, with handwritten answers like school. {{PRODUCT}} gives no hints or marks until they hand in, the way a real test works.</p>
 <div class="pills" role="group" aria-label="Test view" id="test-tabs">
 <button class="pill" type="button" aria-pressed="true" data-t="during">During the test</button>
 <button class="pill" type="button" aria-pressed="false" data-t="after">After the test</button>
 </div>
 </div>
-<div class="test-card" id="test">
-<div class="test-head"><span class="t">WEEKLY TEST · CHAPTER 4</span><span class="score" data-t="score">— / 4</span></div>
-<div data-t="rows" class="stack" style="gap:10px"></div>
-<span class="caption" data-t="note"></span>
+<figure>
+<div class="wt-card" id="test">
+<div class="wt-bar">
+<span class="wt-brand">{{PRODUCT}}</span>
+<div class="wt-right">
+<span class="wt-pill" data-t="pill">Weekly test</span>
+<span class="wt-dots" data-t="dots" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span>
 </div>
+</div>
+<div class="wt-score" data-t="score" hidden><b>2 / 3</b><span>right</span></div>
+<div class="wt-items" data-t="rows"></div>
+<div class="wt-guide">
+<img src="/static/img/akka-circle.webp" width="48" height="48" alt="{{PRODUCT}}" data-t="face">
+<div class="wt-speech" data-t="banner"></div>
+<button type="button" class="btn btn-primary btn-sm" data-t="handin">Hand in <span aria-hidden="true">→</span></button>
+</div>
+</div>
+<figcaption class="caption">A sample test matching the app’s layout, with fictional results.</figcaption>
+</figure>
 </div>
 </section>
 
@@ -106,17 +198,14 @@ scripts: home.js, balloons.js
 <div class="stack">
 <p class="eyebrow">For you</p>
 <h2 class="h2" id="s5">See it all, <em>without reading</em> Kannada.</h2>
-<p class="copy" style="color:var(--ink)">What they practised, how it went, their notebook page and their test, in plain English. Tap a day.</p>
+<p class="copy" style="color:var(--ink)">Follow their practice days and minutes, what they remembered, notebook pages and test results — all in plain English. Tap a tab.</p>
 </div>
 <figure>
 <div class="app-card" id="parent">
-<div class="pills teal" role="group" aria-label="Day" data-p="days"></div>
-<div class="split">
-<div class="items" data-p="items"></div>
-<div class="notebook"><span class="lbl">NOTEBOOK PAGE</span><div data-p="lines"></div></div>
+<div class="pills teal" role="group" aria-label="Parent Portal view" data-p="tabs"></div>
+<div data-p="body" class="p-body"></div>
 </div>
-</div>
-<figcaption class="caption" style="color:var(--teal-dark)">A sample week with fictional results.</figcaption>
+<figcaption class="caption" style="color:var(--teal-dark)">A sample Parent Portal view with fictional results.</figcaption>
 </figure>
 </div>
 </section>
@@ -127,57 +216,51 @@ scripts: home.js, balloons.js
 <div class="stack" style="flex:1 1 520px;min-width:0">
 <p class="eyebrow gold">For teachers and tutors</p>
 <h2 class="h2" id="s6">See who needs <em>a little help</em>.</h2>
-<p class="copy">In the teacher web portal, tutors can assign practice to a class or one child, set tests and follow progress. Tap a name to explore this example.</p>
+<p class="copy">In the Teacher Portal, see which days each child practised and which letters need work. Assign a lesson, choose a chapter exercise or set a test. Tap a child to explore.</p>
 </div>
 <a class="btn btn-dark" href="/schools/">Run a pilot with us</a>
 </div>
 <figure>
 <div class="class-card" id="tutor">
 <ul class="kids" data-k="kids"></ul>
-<div class="kid-detail">
-<div class="top"><b data-k="name"></b><span data-k="assigned"></span></div>
-<div class="stats">
-<div class="stat k"><b data-k="knows"></b><span>Knows it</span></div>
-<div class="stat g"><b data-k="got"></b><span>Got there</span></div>
-<div class="stat n"><b data-k="notyet"></b><span>Not yet</span></div>
+<div class="kid-detail" data-k="detail"></div>
 </div>
-<dl class="dl">
-<dt>Help used</dt><dd data-k="help"></dd>
-<dt>Writing fixes</dt><dd data-k="fixes" style="font-family:var(--kn)"></dd>
-<dt>Last test</dt><dd data-k="test"></dd>
-</dl>
-</div>
-</div>
-<figcaption class="caption">A sample class with fictional names and results.</figcaption>
+<figcaption class="caption">A sample batch in the Teacher Portal with fictional names and results.</figcaption>
 </figure>
 </div>
 </section>
 
 <section class="section" aria-labelledby="s7" style="padding-top:96px">
-<div class="narrow faq">
+<div class="wrap faq-grid">
+<div class="stack faq-intro">
 <p class="eyebrow">Fair questions</p>
-<h2 class="h2" id="s7" style="margin:12px 0 20px">Things parents <em>ask us</em>.</h2>
+<h2 class="h2" id="s7">Things parents <em>ask us</em>.</h2>
+<p class="copy">Still unsure about anything? <a href="https://wa.me/{{WA_NUMBER}}">Message us on WhatsApp</a> — we’re happy to help.</p>
+</div>
+<div class="faq">
 <details open><summary>Do I need to know any Kannada?</summary><p>No. {{PRODUCT}} talks to your child in Kannada and English, and your view is in English.</p></details>
-<details><summary>Does {{PRODUCT}} cover my child’s textbook?</summary><p>Chapter availability varies by grade and textbook. <a href="/contact/">Tell us the book title and grade</a> and we’ll check. If you need a particular chapter, include its name. We add chapters one at a time.</p></details>
-<details><summary>Is it a replacement for school?</summary><p>No. Children can revisit what they learnt in class and practise the parts they found difficult.</p></details>
-<details><summary>What does it need?</summary><p>An Android phone or tablet, internet access, a notebook and a pencil. A parent or guardian sets up the family account with an Indian mobile number and email address.</p></details>
-<details><summary>What does it cost?</summary><p>Eligible families share one free month. It starts when a child first practises a textbook chapter outside class coverage. Kannada Basics, browsing and downloads won’t start it. If you choose a paid plan, it costs ₹899 per child per month. <a href="/pricing/">See pricing and renewals</a>.</p></details>
-<details><summary>What happens to my child's data?</summary><p>{{PRODUCT}} saves practice and progress so your child can pick up where they left off. You decide separately whether a class teacher can see notebook photos and handwritten test answers. Read <a href="/privacy/">how sharing works</a> or <a href="/delete-account/">request deletion</a>.</p></details>
-<details><summary>Who's behind {{PRODUCT}}?</summary><p>{{PRODUCT}} is built by {{COMPANY}}, a Bengaluru-based education technology company. We work with experienced educators to make Kannada learning easier for children. Have a question, suggestion, or just want to learn more? You're always welcome to <a href="https://wa.me/{{WA_NUMBER}}">chat directly with the founder on WhatsApp</a>. We'd love to hear from you.</p></details>
+<details><summary>What if my child doesn’t know the Kannada alphabet yet?</summary><p>Start with Kannada Basics. It introduces vowels, consonants, vowel signs and clusters step by step at any grade, and it won’t start your free month.</p></details>
+<details><summary>Does {{PRODUCT}} cover my child’s textbook?</summary><p>Chapter availability varies by grade and textbook. <a href="/contact/">Tell us the book title and grade</a> and we’ll check. If you need a particular chapter, include its name — we add chapters one at a time.</p></details>
+<details><summary>Is it a replacement for school?</summary><p>No. Children revisit what they learnt in class and practise the parts they found difficult, at their own pace.</p></details>
+<details><summary>What does it need?</summary><p>An Android tablet or phone for your child (best on a tablet for more room to write), internet access, a notebook and a pencil. A parent sets up the family account with an Indian mobile number and email address, and can check progress on any phone or computer.</p></details>
+<details><summary>What does it cost?</summary><p>Exploring Kannada Basics won’t start your free month. Eligible families share one month from the first textbook practice outside class coverage. After that, children in grades with chapters need a plan or class coverage to start new lessons, including Basics. Optional plans cost ₹899 per child and renew monthly until cancelled. <a href="/pricing/">See pricing and renewals</a>.</p></details>
+<details><summary>What happens to my child’s data?</summary><p>{{PRODUCT}} saves practice and progress so your child can pick up where they left off. You decide separately whether a class teacher can see notebook photos and handwritten test answers. Read <a href="/privacy/">how sharing works</a> or <a href="/delete-account/">request deletion</a>.</p></details>
+<details><summary>Who’s behind {{PRODUCT}}?</summary><p>{{PRODUCT}} is built by {{COMPANY}}, a Bengaluru-based education technology company working with experienced educators to make Kannada easier for children. Have a question or suggestion? You’re always welcome to <a href="https://wa.me/{{WA_NUMBER}}">chat directly with the founder on WhatsApp</a>.</p></details>
+</div>
 </div>
 </section>
 
 <section style="padding:72px 0 96px">
 <div class="wrap">
 <div class="cta">
-<img src="/static/img/akka-smile.webp" alt="" width="128" height="128">
 <div class="txt">
+<p class="cta-eyebrow">Check your textbook</p>
 <h2 class="h2">Which Kannada textbook does your child’s school use?</h2>
-<p>Send our support team the book title and your child’s grade. We’ll check whether {{PRODUCT}} covers the book and let you know which chapters are available.</p>
+<p>Tell us your child’s grade and Kannada textbook — we’ll check which chapters are ready and let you know.</p>
 </div>
 <div class="act">
 <a class="btn btn-light" href="/contact/">Ask about a chapter</a>
-<a class="plain" href="https://wa.me/{{WA_NUMBER}}">or WhatsApp us</a>
+<a class="btn btn-cta-ghost" href="https://wa.me/{{WA_NUMBER}}">WhatsApp us</a>
 </div>
 </div>
 </div>

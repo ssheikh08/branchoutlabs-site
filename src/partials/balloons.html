@@ -1,15 +1,15 @@
-<section class="section" aria-labelledby="s1" id="game" data-mode="{{BALLOON_MODE}}">
-<div class="wrap row">
-<div class="stack">
-<p class="eyebrow">Try {{PRODUCT}} · Kannada Basics</p>
-<h2 class="h2" id="s1">Go on, <em>pop</em> a balloon.</h2>
-<p class="copy" data-intro>Find the matching Kannada vowel. Try all six rounds and see if you can tell the short and long vowels apart.</p>
-<div><button type="button" class="btn btn-primary" data-play aria-haspopup="dialog">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2Q4 0 6 1L18 9Q19 10 18 11L6 19Q4 20 4 18Z"/></svg>
-<span>Play balloon game</span></button></div>
-<p class="note">Six sounds · No sign-in needed</p>
+<div id="game" class="step-game" data-mode="{{BALLOON_MODE}}">
+<div class="say">
+<img src="/static/img/akka-circle.webp" alt="{{PRODUCT}}" width="64" height="64" style="border-color:var(--cream)">
+<div class="bubble cream"><span class="kn" lang="kn">ಆ ಎಲ್ಲಿದೆ?</span><span class="en">Where is ಆ?</span></div>
 </div>
 <button type="button" class="sky balloon-preview" aria-label="Play the balloon game" aria-haspopup="dialog" data-play></button>
+<p class="copy" data-intro>Find the balloon that matches the letter shown. Can you tell ಅ and ಆ apart?</p>
+<div class="step-cta">
+<button type="button" class="btn btn-primary" data-play aria-haspopup="dialog">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path fill="currentColor" d="M4 2Q4 0 6 1L18 9Q19 10 18 11L6 19Q4 20 4 18Z"/></svg>
+<span>Play balloon game</span></button>
+<p class="note">Six rounds</p>
 </div>
 <dialog id="balloon-game" aria-label="Akka’s balloon game">
 <div class="game-layout">
@@ -45,4 +45,4 @@ Show me</button>
 <button type="button" class="btn btn-ghost" data-exit>Close game</button>
 </div>
 </dialog>
-</section>
+</div>

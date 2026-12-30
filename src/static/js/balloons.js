@@ -29,6 +29,7 @@
     praise0: "You found it!", praise1: "Yes, that’s the one!", praise2: "Well listened!",
     six: "Six gold coins! You found all six sounds.", another: "Ready for another game?"
   };
+  const visualLines = {praise2: "Good match!", six: "Six gold coins! You finished all six rounds."};
   // First six rounds of lesson v1, from the app's resolver for three balloon seeds.
   // Each row gives the sound to call followed by the four slots, using the array above.
   const games = [
@@ -121,7 +122,7 @@
   }
   function say(key, signal, unlock) {
     signal.throwIfAborted();
-    if (lines[key]) caption.textContent = lines[key];
+    if (lines[key]) caption.textContent = (silent && visualLines[key]) || lines[key];
     if (silent) return wait(700, signal);
     return new Promise((resolve, reject) => {
       const release = () => {
@@ -282,7 +283,7 @@
     if (round < 6) { ask(); return; }
     phase = "done";
     stop();
-    caption.textContent = lines.six;
+    caption.textContent = silent ? visualLines.six : lines.six;
     again.hidden = false;
     pause.hidden = true;
     again.focus({preventScroll:true});
