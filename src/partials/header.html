@@ -5,9 +5,22 @@
 <span class="brand-text"><span class="brand-name">{{PRODUCT}}</span><span class="brand-by">by {{COMPANY}}</span></span>
 </a>
 <nav class="nav" aria-label="Main">
+<button class="nav-toggle" type="button" hidden aria-label="Menu" aria-controls="site-links" aria-expanded="false">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<div class="nav-pages" id="site-links">
 <a href="/parents/"{{CUR_parents}}>For parents</a>
-<a href="/schools/"{{CUR_schools}}>For schools &amp; centres</a>
+<a href="/schools/"{{CUR_schools}}>For teachers &amp; tutors</a>
+<a href="/pricing/"{{CUR_pricing}}>Pricing</a>
 <a class="btn btn-primary" href="/contact/"{{CUR_contact}}>Get in touch</a>
+</div>
+<details class="sign-in">
+<summary>Sign in</summary>
+<div class="portals">
+<a href="{{PARENT_PORTAL}}">Parent Portal</a>
+<a href="{{TEACHER_PORTAL}}">Teacher Portal</a>
+</div>
+</details>
 </nav>
 </div>
 </header>

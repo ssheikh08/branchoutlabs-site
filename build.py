@@ -17,6 +17,8 @@ CONFIG = {
     "COMPANY": "Branch Out Labs",
     "COMPANY_LEGAL": "Branch Out Digital Labs LLP",
     "DOMAIN": "branchoutlabs.com",
+    "PARENT_PORTAL": "https://parents.akka.branchoutlabs.com/portal/sign-in",
+    "TEACHER_PORTAL": "https://teachers.akka.branchoutlabs.com/portal/sign-in",
     "EMAIL": "hello@branchoutlabs.com",
     "WA_NUMBER": "917892536292",          # WhatsApp, international format, digits only
     "WA_DISPLAY": "+91 78925 36292",
@@ -26,7 +28,7 @@ CONFIG = {
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 OUT = ROOT / "docs"
-NAV_KEYS = ["parents", "schools", "contact"]
+NAV_KEYS = ["parents", "schools", "pricing", "contact"]
 
 
 def front_matter(text):
@@ -72,6 +74,8 @@ def main():
         for k in NAV_KEYS:
             values["CUR_" + k] = ' aria-current="page"' if meta.get("nav") == k else ""
         scripts = [s.strip() for s in meta.get("scripts", "").split(",") if s.strip()]
+        if layout == "main":
+            scripts.insert(0, "navigation.js")
         values["SCRIPTS"] = "\n".join(
             f'<script src="/static/js/{s}?v={version}" defer></script>' for s in scripts)
         head = partials["head"]

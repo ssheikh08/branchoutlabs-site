@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/static/img/akka-icon/favicon-48.png?v=20261214">
 <link rel="apple-touch-icon" sizes="180x180" href="/static/img/akka-icon/apple-touch-icon.png?v=20261214">
 <link rel="preload" href="/static/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/css/site.css?v=9ec8d971">
+<link rel="stylesheet" href="/static/css/site.css?v=6b44961a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,9 +30,22 @@
 <span class="brand-text"><span class="brand-name">Akka</span><span class="brand-by">by Branch Out Labs</span></span>
 </a>
 <nav class="nav" aria-label="Main">
+<button class="nav-toggle" type="button" hidden aria-label="Menu" aria-controls="site-links" aria-expanded="false">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<div class="nav-pages" id="site-links">
 <a href="/parents/">For parents</a>
-<a href="/schools/">For schools &amp; centres</a>
+<a href="/schools/">For teachers &amp; tutors</a>
+<a href="/pricing/">Pricing</a>
 <a class="btn btn-primary" href="/contact/" aria-current="page">Get in touch</a>
+</div>
+<details class="sign-in">
+<summary>Sign in</summary>
+<div class="portals">
+<a href="https://parents.akka.branchoutlabs.com/portal/sign-in">Parent Portal</a>
+<a href="https://teachers.akka.branchoutlabs.com/portal/sign-in">Teacher Portal</a>
+</div>
+</details>
 </nav>
 </div>
 </header>
@@ -120,8 +133,10 @@ Open email app</button>
 </div>
 <nav class="col" aria-label="Footer" style="flex:0 1 200px">
 <a href="/parents/">For parents</a>
-<a href="/schools/">For schools &amp; centres</a>
+<a href="/schools/">For teachers &amp; tutors</a>
 <a href="/pricing/">Pricing</a>
+<a href="https://parents.akka.branchoutlabs.com/portal/sign-in">Parent Portal</a>
+<a href="https://teachers.akka.branchoutlabs.com/portal/sign-in">Teacher Portal</a>
 <a href="/refunds/">Refunds</a>
 <a href="/privacy/">Privacy</a>
 <a href="/terms/">Terms</a>
@@ -133,6 +148,7 @@ Open email app</button>
 </div>
 </div>
 </footer>
-<script src="/static/js/contact.js?v=9ec8d971" defer></script>
+<script src="/static/js/navigation.js?v=6b44961a" defer></script>
+<script src="/static/js/contact.js?v=6b44961a" defer></script>
 </body>
 </html>
