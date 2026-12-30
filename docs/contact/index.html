@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get in touch · Akka by Branch Out Labs</title>
-<meta name="description" content="Join our founding families or run a pilot at your school or tutoring centre. Message us on WhatsApp or by email.">
+<meta name="description" content="Ask which Kannada chapters are available, request a chapter or discuss a class with us by WhatsApp or email.">
 <link rel="canonical" href="https://branchoutlabs.com/contact/">
 <meta property="og:title" content="Get in touch · Akka by Branch Out Labs">
-<meta property="og:description" content="Join our founding families or run a pilot at your school or tutoring centre. Message us on WhatsApp or by email.">
+<meta property="og:description" content="Ask which Kannada chapters are available, request a chapter or discuss a class with us by WhatsApp or email.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://branchoutlabs.com/contact/">
 <meta property="og:image" content="https://branchoutlabs.com/static/img/akka-chalkboard.webp">
@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/static/img/akka-icon/favicon-48.png?v=20261214">
 <link rel="apple-touch-icon" sizes="180x180" href="/static/img/akka-icon/apple-touch-icon.png?v=20261214">
 <link rel="preload" href="/static/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/css/site.css?v=f53a437d">
+<link rel="stylesheet" href="/static/css/site.css?v=9ec8d971">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,7 @@
 <div class="stack" style="flex:999 1 560px;min-width:0;gap:28px">
 <div class="stack" style="gap:12px">
 <h1 class="h1" style="font-size:clamp(40px,5vw,60px)">Get in <em>touch</em></h1>
-<p class="lead">Tell us a little about yourself. Your message opens in WhatsApp or your email app, ready to send.</p>
+<p class="lead">Looking for a lesson? Share the textbook title, grade and chapter you need. We’ll check what’s available. You can also ask about setting up a class.</p>
 </div>
 
 <form class="form" id="contact-form" data-wa="917892536292" data-email="hello@branchoutlabs.com" data-product="Akka" novalidate>
@@ -51,50 +51,49 @@
 <div class="pills teal" role="group" aria-label="I am a">
 <button class="pill" type="button" aria-pressed="true" data-role="parent">Parent</button>
 <button class="pill" type="button" aria-pressed="false" data-role="school">School</button>
-<button class="pill" type="button" aria-pressed="false" data-role="centre">Tutoring centre</button>
+<button class="pill" type="button" aria-pressed="false" data-role="centre">Tutor or centre</button>
 </div>
 </fieldset>
 
 <div class="fields">
-<label class="field">Your name<input name="name" type="text" autocomplete="name" required></label>
-<label class="field">Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+<label class="field">Your name (required)<input name="name" type="text" autocomplete="name" required></label>
+<label class="field">Phone (optional)<input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
 </div>
 
 <div class="fields role-group" data-group="parent">
 <label class="field">Your child's grade
 <select name="grade"><option value="">Choose a grade</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Other</option></select></label>
-<label class="field">School name<input name="school" type="text"></label>
-<label class="field">Area in Bengaluru<input name="area" type="text"></label>
-<label class="field">Which Kannada textbook?
-<select name="book"><option value="">Choose one</option><option>Karnataka state textbook (KTBS)</option><option>NCERT</option><option>Another book</option><option>Not sure</option></select></label>
+<label class="field">School name (optional)<input name="school" type="text"></label>
+<label class="field">Area in Bengaluru (optional)<input name="area" type="text"></label>
 </div>
 
 <div class="fields role-group" data-group="school" hidden>
 <label class="field">Your role<input name="role" type="text" placeholder="e.g. Principal, Kannada coordinator"></label>
-<label class="field">School name<input name="schoolName" type="text"></label>
+<label class="field">School name (optional)<input name="schoolName" type="text"></label>
 <label class="field">Board
 <select name="board"><option value="">Choose one</option><option>CBSE</option><option>ICSE</option><option>State board</option><option>Other</option></select></label>
 <label class="field">Children who might benefit<input name="children" type="text" inputmode="numeric" placeholder="Roughly how many"></label>
 </div>
 
 <div class="fields role-group" data-group="centre" hidden>
-<label class="field">Centre name<input name="centre" type="text"></label>
-<label class="field">Area in Bengaluru<input name="centreArea" type="text"></label>
+<label class="field">Centre name (optional)<input name="centre" type="text"></label>
+<label class="field">Area in Bengaluru (optional)<input name="centreArea" type="text"></label>
 <label class="field">Students learning Kannada<input name="students" type="text" inputmode="numeric" placeholder="Roughly how many"></label>
 </div>
 
-<label class="field">Anything else? (optional)<textarea name="message" rows="3"></textarea></label>
+<label class="field">Kannada textbook title (optional)<input name="book" type="text" placeholder="Book title and part, if known"></label>
+<label class="field">Chapter request or question (optional)<textarea name="message" rows="3" placeholder="Which grade and chapter are you looking for?"></textarea></label>
 
-<p class="note" data-group-note="parent">We don't ask for your child's name. We only use these details to reply to you. See our <a href="/privacy/">privacy policy</a>.</p>
+<p class="note">Please leave out children’s names and photos. You can review your message in WhatsApp or your email app before sending it. See our <a href="/privacy/">privacy policy</a>.</p>
 <p class="note" role="alert" id="form-error" hidden style="color:var(--bad);font-weight:700">Please add your name.</p>
 
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <button class="btn btn-primary" type="button" data-send="wa">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.7-5.2A8.4 8.4 0 1 1 21 11.5Z"/></svg>
-Send on WhatsApp</button>
+Open WhatsApp</button>
 <button class="btn btn-ghost" type="button" data-send="email">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-Send by email</button>
+Open email app</button>
 </div>
 </form>
 </div>
@@ -134,6 +133,6 @@ Send by email</button>
 </div>
 </div>
 </footer>
-<script src="/static/js/contact.js?v=f53a437d" defer></script>
+<script src="/static/js/contact.js?v=9ec8d971" defer></script>
 </body>
 </html>

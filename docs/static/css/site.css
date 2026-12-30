@@ -216,16 +216,16 @@ ol.cards,ul.plain{list-style:none;margin:0;padding:0}
 
 /* Forms */
 .form{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:22px}
-.form fieldset{border:0;padding:0;margin:0}
+.form fieldset{min-width:0;border:0;padding:0;margin:0}
 .form legend{font-size:17px;font-weight:800;padding:0;margin-bottom:12px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
 .field{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700}
-.field input,.field select,.field textarea{font:inherit;font-weight:400;min-height:48px;padding:0 14px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
+.field input,.field select,.field textarea{min-width:0;font:inherit;font-weight:400;min-height:48px;padding:0 14px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
 .field textarea{padding:12px 14px;resize:vertical}
 .role-group[hidden]{display:none}
 .note{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
 .side{display:flex;flex-direction:column;gap:16px}
-.side .box{background:var(--cream);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.side .box{overflow-wrap:anywhere;background:var(--cream);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:12px}
 .side h2{margin:0;font-size:20px;font-weight:800}
 @media (max-width:600px){.form{padding:22px;border-radius:22px}}
 
